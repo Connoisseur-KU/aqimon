@@ -1,0 +1,4 @@
+[mapping:bsec_flash]
+archive: libalgobsec.a
+entries:
+    * (inflash_text)
