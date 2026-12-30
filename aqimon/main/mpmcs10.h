@@ -44,7 +44,7 @@
  */
 // static QueueHandle_t uart0_queue;
 
-// Function to parse the 32-byte frame and populate the struct
+/** Validate an MPM10 frame and populate its particulate measurement values. */
 void parse_mpm10_frame(const uint8_t *data, mpm10_data_t *sensor_data);
 
-#endif /* INC_MPMCS10_H_ */
+#endif /* INC_MPMCS10_H_ */

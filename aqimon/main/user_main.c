@@ -54,6 +54,7 @@ static const char *TAG = "AQIMONLOGS";
  *              __/ |                                                
  *             |___/                                                 
  ****************************************************************************/
+/** Run BME688/BSEC initialization and continuously publish gas-sensor output. */
 static void bsec_task(void *arg)
 {
     struct bme68x_dev bme;
@@ -261,7 +262,7 @@ static void bsec_task(void *arg)
         }
     }/*End of infinite loop*/
 }
-//Uart Task to process data
+/** Receive, synchronize, parse, and publish MPM10 particulate frames. */
 static void particulate_sensor_task(void *pvParameters)
 {
     uart_event_t event;
@@ -362,6 +363,7 @@ static void particulate_sensor_task(void *pvParameters)
 }
 
 
+/** Probe the SCD30 and continuously publish CO2 and climate measurements. */
 void scd30_task(void *pvParameters) {
     // sensirion_i2c_init();
 
@@ -429,6 +431,7 @@ void scd30_task(void *pvParameters) {
  *                                                                       
  *                                                                       
  */
+/** Initialize hardware and networking, then start all AQIMON sensor tasks. */
 void app_main(void)
 {
 	
