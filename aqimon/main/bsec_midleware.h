@@ -70,19 +70,19 @@
  *     |___/_|  |_|___\___/\___/_\_\ /_/ \_\_| |___|  \_\ /_/  |___/___/___\___|
  *                                                                              
  */
-
+/** Read BME68x registers through the ESP32 I2C bus. */
 BME68X_INTF_RET_TYPE bme68x_i2c_read(uint8_t reg_addr, uint8_t *reg_data,
                                              uint32_t length, void *intf_ptr);
 
-
+/** Write BME68x registers through the ESP32 I2C bus. */
 BME68X_INTF_RET_TYPE bme68x_i2c_write(uint8_t reg_addr, const uint8_t *reg_data,
                                               uint32_t length, void *intf_ptr);
 
-
+/** Delay for the requested microseconds using the FreeRTOS scheduler. */
 void bme68x_delay_us(uint32_t period, void *intf_ptr);
 
 
-/* Monotonic timestamp in nanoseconds, as BSEC expects. */
+/** Return a monotonic timestamp in nanoseconds for BSEC. */
 int64_t get_timestamp_ns(void);
 
 

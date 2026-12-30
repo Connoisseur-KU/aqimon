@@ -39,12 +39,11 @@
 
 // #define DEBUG_NETW
 
-
-/* Public functions*/
-
+/** Initialize Wi-Fi station mode and wait for a connection or retry failure. */
 void wifi_init_sta(void);
 
-void mqtt_app_start(void); 
+/** Create and start the MQTT client and register MQTT event handling. */
+void mqtt_app_start(void);
 
 
-#endif /* INC_NETWORK_UTILS_H_ */
+#endif /* INC_NETWORK_UTILS_H_ */

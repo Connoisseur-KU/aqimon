@@ -14,13 +14,16 @@ static int s_retry_num = 0;
 volatile uint8_t is_connected = 0;
 
 
+/** Handle Wi-Fi lifecycle and IP-acquisition events. */
 static void event_handler(void* arg, esp_event_base_t event_base,
                                 int32_t event_id, void* event_data);
 
 
+/** Process MQTT connection and disconnection events. */
 static esp_err_t mqtt_event_handler_cb(esp_mqtt_event_handle_t event); 
 
 
+/** Adapt ESP-IDF MQTT events to the AQIMON MQTT callback. */
 static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_t event_id, void *event_data); 
 
 

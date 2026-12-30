@@ -43,21 +43,27 @@
 #define LAST_NACK_VAL               0x2
 
 
-
+/** Configure the status LED outputs and configuration-button input. */
 void Init_GPIO(void);
 
+/** Blink a GPIO LED with the requested count and timing. */
 void blinkLED(uint8_t led, uint8_t n_times, uint16_t on_milis, uint16_t off_milis);
 
+/** Configure and install the UART used by the particulate sensor. */
 uint8_t UART_init(uint16_t bdrate, bool prt, uint8_t stbits);
 
+/** Initialize the ESP32 I2C master bus. */
 esp_err_t i2c_master_init(void);
 
+/** Write a byte array to a register on an I2C device. */
 esp_err_t i2c_write_bytes(uint8_t dev_addr, uint8_t reg_addr,
                                   const uint8_t *data, size_t len);
 
+/** Read a byte array from a register on an I2C device. */
 esp_err_t i2c_read_bytes(uint8_t dev_addr, uint8_t reg_addr,
                                  uint8_t *data, size_t len);
 
+/** Flash a status LED pattern that identifies an application error code. */
 void code_flasher(uint16_t err_code);
 
 
